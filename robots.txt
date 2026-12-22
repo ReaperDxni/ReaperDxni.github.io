@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://reaperdxni.github.io/sitemap.xml

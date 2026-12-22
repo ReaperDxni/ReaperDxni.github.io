@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#e9e9ff" />
+    <meta name="format-detection" content="email=no" />
+    <title>Daniel Frank — Portfolio</title>
+    <meta
+      name="description"
+      content="Explore Daniel Frank’s work as a founder and developer, from Mango and its plugins to Nomad Ops, CC Discord Bot and JournalBridge."
+    />
+    <link rel="canonical" href="https://reaperdxni.github.io/" />
+    <script>
+      const systemTheme = matchMedia('(prefers-color-scheme: dark)')
+      function preferredTheme() {
+        try {
+          const saved = localStorage.getItem('portfolio-theme')
+          if (saved === 'dark' || saved === 'light') return saved
+        } catch {}
+        return systemTheme.matches ? 'dark' : 'light'
+      }
+      document.documentElement.dataset.theme = preferredTheme()
+    </script>
+    <link rel="icon" href="assets/df.svg" />
+    <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+      <symbol id="screen" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3" /></symbol>
+      <symbol id="stack" viewBox="0 0 24 24">
+        <rect x="6.5" y="4.5" width="11" height="15" rx="2" />
+        <path d="M2.5 7v10M21.5 7v10" />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path d="M8.5 6v12m7-12v12" stroke-width="3.5" /></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path d="M7 5v14l11-7z" fill="currentColor" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+      <symbol id="mail" viewBox="0 0 24 24">
+        <rect x="2" y="4.5" width="20" height="15" rx="3" />
+        <path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6" />
+      </symbol>
+      <symbol id="monogram" viewBox="0 0 64 44">
+        <path
+          fill-rule="evenodd"
+          d="M7 3h12C43 3 39 41 13 41H0L7 3Zm9 10-3.5 18h2.3C25 31 28 13 18 13Zm19-10h29l-2 10H45l-1 5h14l-2 9H42l-2.6 14H28C38 34 44 14 35 3Z"
+        />
+      </symbol>
+    </svg>
+    <div class="sky" aria-hidden="true">
+      <div class="stars"></div>
+      <div class="light"></div>
+    </div>
+    <div class="page">
+      <header>
+        <div class="brand">
+          <svg class="logo" aria-hidden="true"><use href="#monogram" /></svg>
+          <span>Daniel Frank <small>Founder &amp; Developer</small></span>
+        </div>
+        <nav class="modes glass" aria-label="View mode">
+          <button aria-pressed="true" data-view="showcase" aria-label="Showcase">
+            <svg><use href="#screen" /></svg><span>Showcase</span>
+          </button>
+          <button aria-pressed="false" data-view="gallery" aria-label="Gallery">
+            <svg><use href="#stack" /></svg><span>Gallery</span>
+          </button>
+        </nav>
+        <div class="actions">
+          <button class="theme glass" aria-label="Dark mode" aria-pressed="false"></button>
+          <a
+            class="contact glass"
+            href="https://github.com/ReaperDxni"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Daniel Frank on GitHub"
+          >
+            <svg class="github" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+              />
+            </svg>
+            <span>GitHub</span>
+            <svg class="up" aria-hidden="true"><use href="#arrow" /></svg>
+          </a>
+        </div>
+      </header>
+      <main>
+        <div class="stage">
+          <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="planes"></div>
+        </div>
+        <section class="info" aria-label="Current project">
+          <div class="count">
+            <b></b> PROJECT <span id="number">01</span><span class="separator" aria-hidden="true">·</span
+            ><span id="total"></span>
+          </div>
+          <div class="text">
+            <h1>Nomad Ops</h1>
+            <p class="summary"></p>
+            <div class="category"></div>
+          </div>
+          <button class="open solid">
+            View project <svg class="up"><use href="#arrow" /></svg>
+          </button>
+        </section>
+      </main>
+      <footer>
+        <button
+          class="contact email glass"
+          aria-label="Contact me"
+          aria-haspopup="dialog"
+          aria-controls="contact-card"
+        >
+          <svg aria-hidden="true"><use href="#mail" /></svg>
+          <span>Contact me</span>
+        </button>
+        <div class="dock glass">
+          <nav class="tabs" aria-label="Projects"></nav>
+          <button class="autoplay" aria-label="Pause slideshow">
+            <svg><use href="#pause" /></svg>
+          </button>
+        </div>
+        <a class="legal-link" href="legal.html">Legal &amp; Privacy</a>
+        <div class="arrows">
+          <button class="prev glass" aria-label="Previous project">
+            <svg><use href="#arrow" /></svg>
+          </button>
+          <button class="next glass" aria-label="Next project">
+            <svg><use href="#arrow" /></svg>
+          </button>
+        </div>
+      </footer>
+    </div>
+    <dialog id="detail" aria-labelledby="detailtitle" aria-describedby="caption">
+      <div class="detail-bar">
+        <button class="back" aria-label="All plugins" hidden>
+          <svg><use href="#arrow" /></svg>
+        </button>
+        <h2 id="detailtitle"><svg aria-hidden="true" viewBox="0 0 24 24"></svg><span></span></h2>
+        <a id="project-link" target="_blank" rel="noopener noreferrer">
+          <span></span><svg class="up" aria-hidden="true"><use href="#arrow" /></svg>
+        </a>
+        <button class="preview-theme" aria-label="Dark mode preview" aria-pressed="false" hidden></button>
+        <button class="dismiss" aria-label="Close project" autofocus>
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div class="collection" hidden></div>
+      <div class="viewer">
+        <button class="enlarge" aria-label="Zoom in"><img alt="" draggable="false" /></button>
+      </div>
+      <nav id="views" aria-label="Project views"></nav>
+      <p id="caption" aria-live="polite"></p>
+    </dialog>
+    <dialog id="contact-card" aria-labelledby="contact-title" aria-describedby="email-address">
+      <div class="card-content">
+        <div class="card-heading">
+          <svg class="logo" aria-hidden="true"><use href="#monogram" /></svg>
+          <h2 id="contact-title">Contact me</h2>
+          <button class="close-contact glass" aria-label="Close contact card">
+            <svg aria-hidden="true"><use href="#close" /></svg>
+          </button>
+        </div>
+        <p class="card-name">Daniel Frank</p>
+        <div class="card-email">
+          <span id="email-address">danielfrankbs@protonmail.com</span>
+          <button class="copy-email" aria-label="Copy email address" title="Copy email address">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="8" y="8" width="13" height="13" rx="3" />
+              <path d="M15 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v7a2 2 0 0 0 2 2" />
+            </svg>
+          </button>
+          <span class="copy-status" role="status"></span>
+        </div>
+        <form
+          id="contact-form"
+          action="https://formsubmit.co/ajax/danielfrankbs@protonmail.com"
+          method="post"
+        >
+          <div class="sender-fields">
+            <label>
+              Your name
+              <input name="name" autocomplete="name" maxlength="80" placeholder="Preferred name" required />
+            </label>
+            <label>
+              Your email
+              <input
+                name="email"
+                type="email"
+                autocomplete="email"
+                maxlength="254"
+                placeholder="Where can I reply?"
+                required
+              />
+            </label>
+          </div>
+          <label>
+            Subject
+            <input name="subject" maxlength="140" placeholder="A short summary" required />
+          </label>
+          <label>
+            Message
+            <textarea
+              name="message"
+              rows="4"
+              maxlength="5000"
+              placeholder="Tell me about your idea…"
+              required
+            ></textarea>
+          </label>
+          <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" />
+          <p class="form-status" role="status"></p>
+          <button class="send-message" type="submit">
+            <span>Send message</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 3 3 10l7.5 3.5L14 21zM10.5 13.5 21 3" />
+            </svg>
+          </button>
+          <small class="form-note">
+            FormSubmit forwards your message to Daniel.
+            <a href="legal.html#privacy" target="_blank" rel="noopener">Privacy notice</a>
+          </small>
+        </form>
+      </div>
+    </dialog>
+  </body>
+</html>
