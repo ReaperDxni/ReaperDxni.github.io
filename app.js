@@ -315,11 +315,17 @@ const address = $('#email-address')
 const copyStatus = $('.copy-status')
 let copyTimer
 $('.email').onclick = () => contactCard.showModal()
+function openContactLink() {
+  if (location.hash === '#contact' && !contactCard.open) contactCard.showModal()
+}
+addEventListener('hashchange', openContactLink)
+openContactLink()
 $('.close-contact').onclick = () => contactCard.close()
 contactCard.onclick = (event) => {
   if (event.target === contactCard) contactCard.close()
 }
 contactCard.onclose = () => {
+  if (location.hash === '#contact') history.replaceState(null, '', location.pathname + location.search)
   clearTimeout(copyTimer)
   copyStatus.textContent = ''
 }
@@ -374,7 +380,10 @@ contactForm.onsubmit = async (event) => {
   sendLabel.textContent = 'Sending…'
   fields.forEach((field) => (field.readOnly = true))
   const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), 15000)
+  const slowTimer = setTimeout(() => {
+    sendLabel.textContent = 'Waiting for FormSubmit…'
+  }, 8000)
+  const timer = setTimeout(() => controller.abort(), 45000)
   try {
     const response = await fetch(endpoint, {
       method: 'POST',
@@ -383,6 +392,12 @@ contactForm.onsubmit = async (event) => {
       signal: controller.signal,
     })
     const result = await response.json()
+    // FormSubmit can report pending activation in a 200 response.
+    if (/\b(?:activation|activate|will be actived|not (?:yet )?activ(?:e|ated))\b/i.test(result.message)) {
+      formStatus.textContent =
+        'FormSubmit is waiting for Daniel to confirm his email. Your draft is still here. You can copy his address above.'
+      return
+    }
     if (!response.ok || (result.success !== true && result.success !== 'true')) {
       throw new Error('Submission not confirmed')
     }
@@ -390,9 +405,12 @@ contactForm.onsubmit = async (event) => {
     formStatus.textContent = 'Thanks! Your message has been submitted.'
   } catch {
     useFormPage = true
-    formStatus.textContent =
-      'Delivery unconfirmed. Your draft is still here. Retry in a new tab or copy my email address above.'
+    const reason = controller.signal.aborted
+      ? 'FormSubmit took too long to respond.'
+      : 'FormSubmit didn’t confirm delivery.'
+    formStatus.textContent = reason + ' Your draft is still here. Retry in a new tab or copy my email address above.'
   } finally {
+    clearTimeout(slowTimer)
     clearTimeout(timer)
     fields.forEach((field) => (field.readOnly = false))
     sendButton.disabled = false
