@@ -339,36 +339,47 @@ $('.copy-email').onclick = async () => {
 
 const contactForm = $('#contact-form')
 const sendButton = $('.send-message')
+const sendLabel = sendButton.querySelector('span')
 const formStatus = $('.form-status')
+let useFormPage = false
 contactForm.oninput = (event) => {
   event.target.setCustomValidity('')
   formStatus.textContent = ''
+  useFormPage = false
+  sendLabel.textContent = 'Send message'
 }
 contactForm.onsubmit = async (event) => {
-  event.preventDefault()
-  if (sendButton.disabled) return
+  if (sendButton.disabled || contactForm.elements._honey.value) {
+    event.preventDefault()
+    return
+  }
   const fields = contactForm.querySelectorAll('[required]')
   for (const field of fields) {
     if (!field.value.trim()) {
+      event.preventDefault()
       field.setCustomValidity('Please fill in this field.')
       field.reportValidity()
       return
     }
   }
-  const data = Object.fromEntries(new FormData(contactForm))
-  if (data._honey) return
-  data._subject = '[Portfolio] ' + data.subject.trim()
+  contactForm.elements._subject.value = '[Portfolio] ' + contactForm.elements.subject.value.trim()
+  // Only retry as a regular form POST when the visitor explicitly asks to.
+  if (useFormPage) return
+  event.preventDefault()
+  const data = new URLSearchParams(new FormData(contactForm))
+  const endpoint = new URL(contactForm.action)
+  endpoint.pathname = '/ajax' + endpoint.pathname
   formStatus.textContent = ''
   sendButton.disabled = true
-  sendButton.querySelector('span').textContent = 'Sending…'
+  sendLabel.textContent = 'Sending…'
   fields.forEach((field) => (field.readOnly = true))
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 15000)
   try {
-    const response = await fetch(contactForm.action, {
+    const response = await fetch(endpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(data),
+      headers: { Accept: 'application/json' },
+      body: data,
       signal: controller.signal,
     })
     const result = await response.json()
@@ -378,13 +389,14 @@ contactForm.onsubmit = async (event) => {
     contactForm.reset()
     formStatus.textContent = 'Thanks! Your message has been submitted.'
   } catch {
+    useFormPage = true
     formStatus.textContent =
-      'I couldn’t confirm delivery. Your draft is still here. Try again or copy my email address above.'
+      'Delivery unconfirmed. Your draft is still here. Retry in a new tab or copy my email address above.'
   } finally {
     clearTimeout(timer)
     fields.forEach((field) => (field.readOnly = false))
     sendButton.disabled = false
-    sendButton.querySelector('span').textContent = 'Send message'
+    sendLabel.textContent = useFormPage ? 'Retry via FormSubmit' : 'Send message'
     if (contactCard.open) formStatus.scrollIntoView({ block: 'nearest' })
   }
 }
