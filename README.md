@@ -1,28 +1,32 @@
 <h1 align="center">
-  <img src="./assets/df.svg" width="46" alt="" />&nbsp; Daniel Frank · Portfolio
+  <img src="./assets/df.svg" width="42" align="absmiddle" alt="" />&nbsp;Daniel Frank
 </h1>
 
 <p align="center">
   <a href="https://reaperdxni.github.io/"><strong>Open portfolio ↗</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#selected-work">Selected work</a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://github.com/ReaperDxni">GitHub profile</a>
 </p>
 
-<a href="https://reaperdxni.github.io/">
-  <img width="100%" src="./.github/showcase.png" alt="Nomad Ops in the dark desktop showcase alongside Mango in the light mobile layout" />
-</a>
+<p>
+  <a href="https://reaperdxni.github.io/">
+    <img width="100%" src="./.github/showcase.png" alt="Nomad Ops in the dark desktop showcase alongside Mango in the light mobile layout" />
+  </a>
+</p>
 
-Swipe through the **Showcase** or use <kbd>←</kbd> and <kbd>→</kbd> to switch projects. Open **Gallery** for a closer look at the interfaces.
+Swipe or use the arrow keys to switch projects. Open **Gallery** for a closer look.
 
 ## Selected work
 
-- **[Nomad Ops](https://github.com/ReaperDxni/Nomad-Ops-Redesign)** · I didn’t like how Nomad Ops looked, so I redesigned it.
-- **[Mango](https://github.com/ReaperMaga/mango)** · An open-source workspace we built to run coding agents in parallel and review their changes side by side.
-- **[Mango Plugins](https://github.com/ReaperDxni/mango-plugins)** · Mission Control, Flight Recorder and Discord Server Designer.
-- **[CC Discord Bot](https://github.com/ReaperDxni/CC-Discord-Bot)** · A standalone bot built exclusively for Crop Chop, with custom onboarding, bug reports and support tickets.
-- **[JournalBridge](https://journalbridge.net/)** · Bookkeeping for businesses in Germany and Austria, from invoice capture to bank reconciliation.
+<img src="./.github/icons/nomad.svg" width="21" align="absmiddle" alt="" /> &nbsp; **[Nomad Ops](https://github.com/ReaperDxni/Nomad-Ops-Redesign)** · I didn’t like how Nomad Ops looked, so I redesigned it.
+
+<img src="./.github/icons/mango.svg" width="21" align="absmiddle" alt="" /> &nbsp; **[Mango](https://github.com/ReaperMaga/mango)** · An open-source workspace we built to run coding agents in parallel.
+
+<img src="./.github/icons/plugins.svg" width="21" align="absmiddle" alt="" /> &nbsp; **[Mango Plugins](https://github.com/ReaperDxni/mango-plugins)** · Mission Control, Flight Recorder and Discord Server Designer.
+
+<img src="./.github/icons/cc-discord-bot.svg" width="21" align="absmiddle" alt="" /> &nbsp; **[CC Discord Bot](https://github.com/ReaperDxni/CC-Discord-Bot)** · A bot built exclusively for Crop Chop’s player onboarding and support.
+
+<img src="./.github/icons/journalbridge.svg" width="21" align="absmiddle" alt="" /> &nbsp; **[JournalBridge](https://journalbridge.net/)** · Invoice capture and bank reconciliation for Germany and Austria.
 
 <details>
 <summary><strong>Run the portfolio locally</strong></summary>
